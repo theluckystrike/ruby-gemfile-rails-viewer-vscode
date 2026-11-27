@@ -1,0 +1,17 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: 5
+  host: localhost
+
+development:
+  <<: *default
+  database: app_development
+  password: dev_secret_password
+  sslmode: disable
+
+production:
+  <<: *default
+  database: app_production
+  password: <%= ENV['APP_DATABASE_PASSWORD'] %>
+  sslmode: require

@@ -1,0 +1,323 @@
+{
+  "name": "zovo-ruby-gemfile-rails-viewer",
+  "displayName": "Ruby Gemfile & Rails Viewer",
+  "description": "Inspect Gemfile, Gemfile.lock, *.gemspec, .rubocop.yml and database.yml offline in VS Code: gem groups, lockfile pins, Rails adapters and security hygiene audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/ruby-gemfile-rails-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/ruby-gemfile-rails-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/ruby-gemfile-rails-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "ruby",
+    "rails",
+    "gemfile",
+    "bundler",
+    "rubocop",
+    "gemspec",
+    "security",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-rubyview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-rubyview.viewer",
+        "displayName": "Ruby Gemfile & Rails Viewer",
+        "selector": [
+          {
+            "filenamePattern": "Gemfile"
+          },
+          {
+            "filenamePattern": "Gemfile.lock"
+          },
+          {
+            "filenamePattern": "*.gemspec"
+          },
+          {
+            "filenamePattern": ".rubocop.yml"
+          },
+          {
+            "filenamePattern": "database.yml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoRubyview.openWith",
+        "title": "Open in Ruby Gemfile & Rails Viewer",
+        "category": "Ruby Gemfile & Rails Viewer",
+        "icon": "$(ruby)"
+      },
+      {
+        "command": "zovoRubyview.openSample",
+        "title": "Open the Sample Gemfile",
+        "category": "Ruby Gemfile & Rails Viewer"
+      },
+      {
+        "command": "zovoRubyview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Ruby Gemfile & Rails Viewer"
+      },
+      {
+        "command": "zovoRubyview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Ruby Gemfile & Rails Viewer"
+      },
+      {
+        "command": "zovoRubyview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Ruby Gemfile & Rails Viewer"
+      },
+      {
+        "command": "zovoRubyview.auditRubyConfig",
+        "title": "Audit Ruby & Rails security (Pro, 1 free try)",
+        "category": "Ruby Gemfile & Rails Viewer"
+      },
+      {
+        "command": "zovoRubyview.diffRubyConfigs",
+        "title": "Compare two Ruby & Rails configs (Pro, 1 free try)",
+        "category": "Ruby Gemfile & Rails Viewer"
+      },
+      {
+        "command": "zovoRubyview.exportRubyInventory",
+        "title": "Export Ruby & Rails inventory (Pro, 1 free try)",
+        "category": "Ruby Gemfile & Rails Viewer"
+      },
+      {
+        "command": "zovoRubyview.zovoPro.auditRubyConfig",
+        "title": "Zovo Pro: Audit Ruby & Rails security"
+      },
+      {
+        "command": "zovoRubyview.zovoPro.diffRubyConfigs",
+        "title": "Zovo Pro: Compare two Ruby & Rails configs"
+      },
+      {
+        "command": "zovoRubyview.zovoPro.exportRubyInventory",
+        "title": "Zovo Pro: Export Ruby & Rails inventory"
+      },
+      {
+        "command": "zovoRubyview.zovoTitle.auditRubyConfig",
+        "title": "Zovo Pro: Audit Ruby & Rails security"
+      },
+      {
+        "command": "zovoRubyview.zovoTitle.diffRubyConfigs",
+        "title": "Zovo Pro: Compare two Ruby & Rails configs"
+      },
+      {
+        "command": "zovoRubyview.zovoTitle.exportRubyInventory",
+        "title": "Zovo Pro: Export Ruby & Rails inventory"
+      },
+      {
+        "command": "zovoRubyview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRubyview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRubyview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRubyview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRubyview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRubyview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRubyview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoRubyview.zovoTitle.auditRubyConfig",
+          "when": "activeCustomEditorId == 'zovo-rubyview.viewer' && config.zovoRubyview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoRubyview.zovoTitle.diffRubyConfigs",
+          "when": "activeCustomEditorId == 'zovo-rubyview.viewer' && config.zovoRubyview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoRubyview.zovoTitle.exportRubyInventory",
+          "when": "activeCustomEditorId == 'zovo-rubyview.viewer' && config.zovoRubyview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoRubyview.openWith",
+          "when": "resourceFilename =~ /^(Gemfile(\\.lock)?|.+\\.gemspec|\\.rubocop\\.yml|database\\.yml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoRubyview.zovoPro.auditRubyConfig",
+          "when": "resourceFilename =~ /^(Gemfile(\\.lock)?|.+\\.gemspec|\\.rubocop\\.yml|database\\.yml)$/i && !explorerResourceIsFolder && config.zovoRubyview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoRubyview.zovoPro.diffRubyConfigs",
+          "when": "resourceFilename =~ /^(Gemfile(\\.lock)?|.+\\.gemspec|\\.rubocop\\.yml|database\\.yml)$/i && !explorerResourceIsFolder && config.zovoRubyview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoRubyview.zovoPro.exportRubyInventory",
+          "when": "resourceFilename =~ /^(Gemfile(\\.lock)?|.+\\.gemspec|\\.rubocop\\.yml|database\\.yml)$/i && !explorerResourceIsFolder && config.zovoRubyview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoRubyview.auditRubyConfig",
+          "when": "config.zovoRubyview.showProTools"
+        },
+        {
+          "command": "zovoRubyview.diffRubyConfigs",
+          "when": "config.zovoRubyview.showProTools"
+        },
+        {
+          "command": "zovoRubyview.exportRubyInventory",
+          "when": "config.zovoRubyview.showProTools"
+        },
+        {
+          "command": "zovoRubyview.zovoPro.auditRubyConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoRubyview.zovoPro.diffRubyConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoRubyview.zovoPro.exportRubyInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoRubyview.zovoTitle.auditRubyConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoRubyview.zovoTitle.diffRubyConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoRubyview.zovoTitle.exportRubyInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Ruby Gemfile & Rails Viewer",
+      "properties": {
+        "zovoRubyview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Ruby and Rails config files up to this size open in Ruby Gemfile & Rails Viewer."
+        },
+        "zovoRubyview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed gems, groups, RuboCop rules, database environments and findings shown on one page."
+        },
+        "zovoRubyview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoRubyview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Ruby or Rails config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoRubyview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.rubyview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoRubyview.start",
+        "title": "Get started with Ruby Gemfile & Rails Viewer",
+        "description": "Inspect Gemfile, Gemfile.lock, *.gemspec, .rubocop.yml and database.yml files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Ruby or Rails config file",
+            "description": "Click any Gemfile, Gemfile.lock, *.gemspec, .rubocop.yml or database.yml file in the Explorer, or run Open in Ruby Gemfile & Rails Viewer.\n[Open the sample Gemfile](command:zovoRubyview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Ruby Gemfile open in the viewer showing gem groups, version constraints, git sources and security hygiene findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoRubyview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
